@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg:          #0c0c11;
+  --bg-card:     #12121a;
+  --bg-input:    #181822;
+  --bg-hover:    #1e1e2c;
+  --border:      #222232;
+  --border-hi:   #30304a;
+  --txt:         #eaeaf4;
+  --txt-2:       #6868a0;
+  --txt-3:       #404060;
+  --accent:      #d97757;
+  --accent-2:    #e8916e;
+  --accent-bg:   rgba(217,119,87,.10);
+  --accent-bd:   rgba(217,119,87,.28);
+  --green:       #3dd68c;
+  --green-bg:    rgba(61,214,140,.08);
+  --green-bd:    rgba(61,214,140,.25);
+  --amber:       #f0a742;
+  --amber-bg:    rgba(240,167,66,.08);
+  --amber-bd:    rgba(240,167,66,.25);
+  --red:         #e05252;
+  --red-bg:      rgba(224,82,82,.08);
+  --red-bd:      rgba(224,82,82,.25);
+  --r:           8px;
+
+  /* Font families — set by next/font via CSS variables */
+  --font-ui:    'Outfit', system-ui, sans-serif;
+  --font-verse: 'Lora', Georgia, serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  /* Atmospheric background — warm glow bottom-left, cool depth top-right */
+  background:
+    radial-gradient(ellipse 90% 60% at 10% 110%, rgba(217,119,87,.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 70% at 90% -10%, rgba(80,80,180,.05) 0%, transparent 50%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--txt);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Typography utilities ──────────────────────────────────────────────────── */
+.font-verse {
+  font-family: var(--font-verse);
+  font-size: 13.5px;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes recDot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(224,82,82,0.5); }
+  50%       { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(224,82,82,0); }
+}
+@keyframes w1 { 0%,100%{height:5px}  50%{height:20px} }
+@keyframes w2 { 0%,100%{height:10px} 50%{height:26px} }
+@keyframes w3 { 0%,100%{height:16px} 50%{height:7px}  }
+@keyframes w4 { 0%,100%{height:7px}  50%{height:22px} }
+@keyframes w5 { 0%,100%{height:13px} 50%{height:5px}  }
+
+/* ── Staggered reveal helpers ─────────────────────────────────────────────── */
+.reveal { animation: fadeUp .3s ease both; }
+.reveal-1 { animation: fadeUp .3s .04s ease both; opacity: 0; animation-fill-mode: both; }
+.reveal-2 { animation: fadeUp .3s .10s ease both; opacity: 0; animation-fill-mode: both; }
+.reveal-3 { animation: fadeUp .3s .17s ease both; opacity: 0; animation-fill-mode: both; }
+.reveal-4 { animation: fadeUp .3s .24s ease both; opacity: 0; animation-fill-mode: both; }
+.reveal-5 { animation: fadeUp .3s .32s ease both; opacity: 0; animation-fill-mode: both; }
+
+/* ── Recording dot ─────────────────────────────────────────────────────────── */
+.rec-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red);
+  animation: recDot 1.2s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ── Waveform ──────────────────────────────────────────────────────────────── */
+.wave { display: flex; align-items: center; gap: 3px; height: 30px; }
+.wave span { width: 3px; border-radius: 99px; background: var(--red); display: block; }
+.wave span:nth-child(1) { animation: w1 .75s ease-in-out infinite; }
+.wave span:nth-child(2) { animation: w2 .85s ease-in-out infinite .08s; }
+.wave span:nth-child(3) { animation: w3 .7s  ease-in-out infinite .16s; }
+.wave span:nth-child(4) { animation: w4 .9s  ease-in-out infinite .04s; }
+.wave span:nth-child(5) { animation: w5 .8s  ease-in-out infinite .12s; }
+.wave span:nth-child(6) { animation: w2 .7s  ease-in-out infinite .2s;  }
+.wave span:nth-child(7) { animation: w1 .9s  ease-in-out infinite .08s; }
